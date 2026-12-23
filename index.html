@@ -1,0 +1,340 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>龙虾脑 · Mac 遥控台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242429;background:#f7f6f3;font:15px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:1000px;margin:auto;padding:0 28px 48px}header,.row,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:86px;border-bottom:1px solid #e3e1db;margin-bottom:32px}.brand{font-size:21px;font-weight:800}.logo{width:40px;height:40px}.tag{padding:7px 12px;background:#e4f3e9;color:#177451;border-radius:24px;font-size:13px}.bad{color:#bc402c;background:#ffeae5}.grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px}section{background:white;border:1px solid #eae8e3;border-radius:22px;padding:24px;margin-bottom:18px}h1{font-size:32px;letter-spacing:-1px;margin:7px 0 22px}h2{font-size:18px;margin:0}small,p,.sub{font-size:13px;color:#74747e;line-height:1.65}p{margin:7px 0 0}.kicker{font-size:11px;font-weight:750;letter-spacing:2px;color:#be492d}.hero{background:linear-gradient(135deg,#fff0e1,#ffd5c5);border:0;padding:28px}form{background:white;border-radius:18px;padding:15px;box-shadow:0 5px 16px #913b0710}textarea{width:100%;height:68px;border:none;resize:none;outline:none;font:16px/1.5 inherit;font-family:inherit;font-size:16px;line-height:1.5;color:inherit}button{border:0;cursor:pointer;border-radius:13px;padding:12px 16px;font:inherit;font-weight:600;background:#272729;color:white}button:disabled{opacity:.48;cursor:default}button:active{transform:scale(.98)}.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}.quick button{background:white;text-align:left;color:inherit;padding:19px;border:1px solid #eae8e3;border-radius:18px}.quick small{display:block;font-weight:400;margin-top:5px}.icon{width:38px;height:38px;background:#ffede5;color:#df502c;display:grid;place-items:center;border-radius:12px;margin-bottom:16px}.blue{background:#eaf1ff;color:#3266d3}svg{width:23px;height:23px}.stats{display:flex;justify-content:space-between;text-align:center;margin:20px 0}.stats b{display:block;font-size:21px;margin-bottom:5px}.line{margin-top:14px;border-top:1px solid #eee;padding-top:14px;overflow-wrap:anywhere}.line b{font-size:14px;font-weight:550}.line span{flex-shrink:0;font-size:12px}.成功{color:#147255}.失败,#notice{color:#b63b25}.执行中{color:#ad611a}#notice:empty{display:none}#pair{text-align:center}img{display:block;width:100%;max-width:220px;margin:12px auto}.result{background:#edf8f0;border-radius:12px;padding:14px;margin-top:15px;overflow-wrap:anywhere}.result.bad{background:#fff1ed}.step{margin-top:14px;color:#55555c;font-size:14px}.step:before{content:'✓';color:#189964;margin-right:10px}.step.active:before{content:'◉';color:#eb673c}.step.failed:before{content:'×';color:#b63b25}#copy{padding:7px 10px;margin-top:10px;font-size:13px}#current h2{overflow-wrap:anywhere}#current span{white-space:nowrap}.phone{max-width:650px}.phone .grid{display:block}footer{text-align:center;color:#888;font-size:12px}@media(max-width:760px){main{padding:0 16px 38px}.grid{display:flex;flex-direction:column;gap:0}header{height:70px;margin-bottom:18px}h1{font-size:25px;margin-bottom:16px}section,.hero{padding:19px;border-radius:19px;margin-bottom:14px}.quick{gap:10px;margin-bottom:14px}.quick button{padding:15px;font-size:15px}.quick small{font-size:12px}.brand{font-size:19px}.logo{width:35px;height:35px}}[hidden]{display:none!important}
+
+#remote{background:#242429;color:white;box-shadow:0 6px 20px #27272918}
+#remote small{color:#d2d2dc;font-variant-numeric:tabular-nums}
+#remote h2{margin:8px 0 4px;overflow-wrap:anywhere}
+#remote input{width:100%;margin:0;height:40px;accent-color:#ff795b;touch-action:pan-y}
+#remote button{flex:1;background:#414148;font-size:14px;min-height:46px;padding:10px 4px}
+#remote #toggle{background:#ff805e;color:#241910}
+#remote .keys{margin-top:15px}
+#remote .kicker{color:#ff997d}
+#controlError{color:#ffb19f}
+#controlError:empty{display:none}
+
+#view{margin-left:auto;background:white;color:#323239;border:1px solid #deddd9;font-size:14px;padding:9px 13px}
+#board{--green:#12785b;--amber:#995d11;--red:#be392b;font-variant-numeric:tabular-nums}
+#board h1{margin:0;font-size:27px}
+#metrics,.panels{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin:18px 0}
+#metrics section,.panels section{margin:0;padding:20px}
+#metrics b{display:block;font-size:31px;margin:7px 0;letter-spacing:-1px}
+#metrics section:first-child{background:#25262c;color:white}
+#metrics section:first-child small{color:#dedee1}
+.panels{grid-template-columns:1fr 1fr}
+#dist{height:13px;border-radius:6px;display:flex;overflow:hidden;background:#eee;margin:20px 0}
+.legend{display:flex;gap:10px;align-items:center;margin-top:13px;font-size:14px}
+.legend i{width:10px;height:10px;border-radius:50%}
+.legend b{margin-left:auto}
+.legend small{width:58px;text-align:right}
+#reasons .legend{display:grid;grid-template-columns:1fr 35% 20px}
+.track{background:#f6f1e9;border-radius:8px;overflow:hidden}
+.track i{display:block;height:7px;border-radius:8px;background:#de9b42}
+#filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+#filters button,#more{background:#f3f3f2;color:#505059;font-size:13px;padding:9px 13px;border-radius:10px}
+#filters button[aria-pressed=true]{background:#26262c;color:white}
+#more{margin-top:16px;width:100%}
+#history .line{display:grid;grid-template-columns:1fr 110px 70px 90px;align-items:center;gap:10px}
+#history p{margin:2px 0}
+#history span{text-align:center;border-radius:8px;padding:5px 2px;font-weight:600}
+#history small:last-child{text-align:right}
+.已拦截{color:#995d11}.异常{color:#be392b}
+span.已拦截,.result.warn{background:#fff3da;color:#905610}
+span.成功{background:#e4f6ed}span.异常{background:#ffebe7}
+.step.blocked:before{content:'–';color:#995d11}
+#board details{font-size:13px;line-height:1.8;color:#64646e;margin:0 0 18px}
+summary{cursor:pointer}
+@media(max-width:760px){
+#metrics{grid-template-columns:1fr 1fr;gap:9px}#metrics section{padding:14px}#metrics b{font-size:24px}
+.panels{grid-template-columns:1fr}#board h1{font-size:22px}#board .row{flex-wrap:wrap}
+#history .line{grid-template-columns:1fr 62px 77px;gap:5px}#history .line>div{grid-column:1/-1}
+#view{font-size:12px;padding:8px}.tag{font-size:11px;padding:7px}header{gap:5px}
+}
+body{background:#f6f6f9;color:#202331;-webkit-font-smoothing:antialiased}
+main{max-width:1110px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+header{height:82px;margin-bottom:26px;border-color:#e6e6ec}
+.brand{letter-spacing:.5px}
+.brand:after{content:'MAC REMOTE';font-size:10px;font-weight:700;letter-spacing:1.8px;color:#777987;border-left:1px solid #dcdce2;padding:3px 0 3px 14px;margin-left:4px}
+#view,.tag{font-size:13px;border-radius:12px;padding:10px 14px}
+#view{border-color:#e3e3e9}
+.tag{background:#e0f5ed;color:#117057}
+.tag.bad{background:#ffe7e0;color:#ab3425}
+.grid{grid-template-columns:minmax(0,1fr) 310px;gap:22px}
+section,.quick button{border:1px solid #e8e8ee;box-shadow:0 4px 16px #1f254304;border-radius:22px}
+.hero{background:radial-gradient(ellipse at 86% 6%,#ffb895,transparent 52%),linear-gradient(122deg,#ffedde,#ffd2bd);position:relative;isolation:isolate;overflow:hidden;border:none;padding:30px}
+.hero .kicker{color:#943d29;letter-spacing:1px;font-size:13px}
+.hero h1{margin:9px 0 26px;font-size:clamp(26px,3vw,34px);letter-spacing:-1px}
+.mascot{position:absolute;right:3%;top:0;width:29%;height:146px;z-index:-1}
+form{border:1px solid white;padding:17px 18px 14px;box-shadow:0 6px 18px #a9472510}
+form:focus-within{outline:3px solid #ff754966}
+textarea{height:66px;display:block;padding:0;background:transparent}
+textarea::placeholder{color:#858490}
+#engine{display:flex;align-items:center;gap:5px;color:#5c6075;font-size:12px}
+#engine:before{content:'✦';font-size:19px;color:#456cef}
+form button{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px 18px;background:#202331;font-size:14px}
+form svg{width:17px;height:17px}
+button{transition:transform .16s,box-shadow .16s,background .16s;touch-action:manipulation}
+button:focus-visible{outline:3px solid #5984ff}
+@media(hover:hover){button:hover:enabled{transform:translateY(-2px);box-shadow:0 5px 15px #37394a12}form button:hover:enabled{background:#3c4055}}
+.quick{gap:16px}
+.quick button{position:relative;display:grid;grid-template-columns:50px auto;column-gap:14px;align-items:center;padding:21px;font-size:16px}
+.quick button:after{content:'↗';position:absolute;top:14px;right:17px;color:#878895;font-size:17px}
+.quick .icon{grid-row:span 2;margin:0;height:50px;width:50px;border-radius:15px;background:#ffede6;color:#ec4f26}
+.quick .blue{background:#ebefff;color:#3f65ee}
+.quick small{margin:3px 0 0;color:#727585}
+#pair{padding:24px}#pair h2{text-align:left}
+#pair img{border:1px solid #eeeef3;border-radius:16px;padding:9px;margin:14px auto 10px;width:194px}
+#hideQr{background:#f2f3f7;color:#4e5262;padding:7px 12px;font-size:13px;border-radius:10px}
+#pair p{line-height:1.7}#pair.masked img{visibility:hidden}
+#pair.masked .code{background:repeating-linear-gradient(135deg,#f4f5f9,#f4f5f9 6px,#fafafd 6px,#fafafd 12px);border-radius:16px;position:relative}
+#pair.masked .code:after{content:'二维码已隐藏';position:absolute;inset:0;display:grid;place-content:center;color:#656879;font-size:14px}
+#recent .entry{display:flex;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid #efeff4}
+.entry:last-child{padding-bottom:0!important;border:none!important}
+.entry div{min-width:0;flex:1}.entry b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:550;margin-bottom:3px}
+.entry span,#current span{padding:5px 9px;border-radius:9px;font-size:12px}
+#allTasks{background:none;padding:6px 0;color:#62677a;font-size:13px}
+#current>p{font-size:15px;color:#343747;overflow-wrap:anywhere;margin:13px 0 18px}
+.step{line-height:1.5;position:relative;padding-left:29px;margin:12px 0;color:#565c70;overflow-wrap:anywhere}
+.step:before{position:absolute;top:1px;left:0;background:#e2f7ee;border-radius:50%;line-height:19px;width:19px;text-align:center;font-size:12px;font-weight:700}
+.step.active:before,.step.blocked:before{background:#fff1dc}.step.failed:before{background:#ffe6e1}
+.result{padding:16px;line-height:1.6;border-radius:14px;font-size:14px}
+.result p{color:#3e6554}#copy{min-height:40px;padding:8px 14px}
+#remote{background:radial-gradient(ellipse at 95% 0,#623f4c,transparent 68%),#222536;border:0;padding:24px}
+#remote .keys{gap:12px}#remote button{background:#ffffff17}#remote #toggle{background:#ff9979}
+#remote input{cursor:pointer}
+#remote #film{font-size:21px}
+#notice{color:#87260d}
+.phone aside{display:none}
+@media(max-width:950px){
+.quick button{display:block;font-size:15px;padding:16px}.quick .icon{height:40px;width:40px;margin:0 0 12px}
+.grid{grid-template-columns:minmax(0,1fr) 275px;gap:14px}
+.hero{padding:22px}.hero h1{font-size:24px}.mascot{height:120px;right:1%}
+}
+@media(max-width:760px){
+header{height:68px;margin-bottom:16px}.brand:after{display:none}.brand{font-size:18px;gap:7px}
+#view,.tag{font-size:12px;padding:9px 10px}
+.hero{padding:19px 15px 15px;border-radius:23px}.hero .kicker{font-size:12px}
+.hero h1{font-size:clamp(20px,5.7vw,26px);margin:8px 0 20px}
+.mascot{width:29%;max-width:130px;height:102px;right:1%;top:4px}
+form{padding:14px}form button{padding:12px 13px;gap:5px}
+#engine{font-size:11px;max-width:50%;line-height:1.35}
+textarea{height:68px}section{border-radius:19px}
+.quick{gap:10px}.quick small{font-size:12px}.quick button{border-radius:18px;padding:15px}
+#remote{padding:18px}#current>p{font-size:14px}#current span{padding:5px 7px}
+.grid{gap:0}#recent{display:none}
+}
+@media(max-width:365px){
+main{padding-inline:10px}.brand{font-size:16px}.logo{width:29px;height:29px}
+#view,.tag{font-size:11px;padding:8px}
+.quick button{font-size:14px;padding:12px}.quick small{font-size:11px}
+form button{font-size:13px;padding:12px 10px}
+}
+</style>
+<main>
+<header><div class="brand"><svg class="logo" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" fill="#f45532" rx="15"/><path d="M18 22C10 24 5 17 10 9l4 6 5-5q4 6-1 12Zm12 0c8 2 13-5 8-13l-4 6-5-5q-4 6 1 12ZM15 28a9 8 0 0 1 18 0v2c0 8-18 8-18 0Z" fill="white"/><path d="M22 20q0-7-2-9m6 9q0-7 2-9M16 29l-6-3m22 3 6-3M20 37l-3 3m11-3 3 3" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="20.5" cy="28" r="1.6" fill="#242429"/><circle cx="27.5" cy="28" r="1.6" fill="#242429"/></svg>龙虾脑</div><button id="view">运行看板</button><span class="tag" role="status" id="online">正在连接…</span></header>
+<div class="grid"><div>
+<section class="hero"><svg class="mascot" aria-hidden="true" viewBox="0 0 200 140" fill="none">
+<defs>
+<linearGradient id="shell" x2=".4" y2="1"><stop stop-color="#ff7847"/><stop offset=".65" stop-color="#fb4923"/><stop offset="1" stop-color="#d93616"/></linearGradient>
+<g id="claw"><path d="M69 113Q30 116 30 81" stroke="#da3917" stroke-width="14" stroke-linecap="round"/><path d="M29 97C3 93 0 56 17 48Q21 48 29 68Q37 42 45 55C60 79 45 98 29 97" fill="url(#shell)"/><path d="M14 62q-3 9 2 16" stroke="#ffa783" stroke-width="5" stroke-linecap="round"/></g>
+<path id="spark" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10" fill="#fff8e5"/>
+</defs>
+<use href="#spark" x="52" y="29"/><use href="#spark" x="183" y="73"/>
+<g transform="rotate(-9 100 100)">
+<use href="#claw"/><use href="#claw" transform="translate(198 -22) scale(-1 1)"/>
+<path d="M93 69Q92 31 70 27M108 64Q112 28 134 23" stroke="#d9441d" stroke-width="5" stroke-linecap="round"/>
+<g fill="#fb5127"><circle cx="70" cy="27" r="6"/><circle cx="134" cy="23" r="6"/></g>
+<rect x="45" y="50" width="113" height="100" rx="48" fill="url(#shell)"/>
+<path d="M65 71Q77 57 99 58" stroke="#ffac79" stroke-width="5" stroke-linecap="round"/>
+<rect x="56" y="71" width="90" height="54" rx="26" fill="#fff4e6"/>
+<g fill="#262332"><ellipse cx="80" cy="95" rx="5" ry="8"/><ellipse cx="121" cy="95" rx="5" ry="8"/></g>
+<path d="M95 102q6 7 12 0" stroke="#262332" stroke-width="3" stroke-linecap="round"/>
+<path d="M69 105h7m49 0h7" stroke="#ffaf94" stroke-width="5" stroke-linecap="round"/>
+</g></svg>
+<div class="kicker">龙虾脑 · 智能遥控</div><h1>想让 Mac 做点什么？</h1>
+<form><textarea maxlength="120" aria-label="任务指令" placeholder="试试「播放热门电影预告片」或「创建腾讯会议」"></textarea>
+<div class="row"><small id="engine">连接中</small><button type="submit" disabled>发送指令 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 17V3M4 9l6-6 6 6"/></svg></button></div></form><p id="notice" role="alert"></p></section>
+<section id="remote" hidden>
+<div class="row"><b class="kicker">BILIBILI</b><small id="mode"></small></div>
+<h2 id="film"></h2>
+<input id="seek" type="range" min="0" step="0.1" aria-label="播放进度">
+<div class="row"><small id="elapsed"></small><small id="total"></small></div>
+<div class="row keys"><button data-op="back">退 10 秒</button><button id="toggle">暂停</button><button data-op="forward">进 10 秒</button></div>
+<p id="controlError" role="alert"></p>
+</section>
+<div class="quick">
+<button disabled data-q="帮我找一部热门电影，播放预告片"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></div>热门电影<small>在 B 站播放预告片</small></button>
+<button disabled data-q="帮我创建一个腾讯会议"><div class="icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="14" height="14" rx="4"/><path d="M16 10l6-3v10l-6-3z"/></svg></div>创建腾讯会议<small>开会并获取会议号</small></button>
+</div>
+<form id="joinForm" style="display:flex;gap:8px;padding:10px;margin:0 0 16px"><input type="tel" aria-label="腾讯会议号" placeholder="输入腾讯会议号" maxlength="15" style="min-width:0;flex:1;padding:8px;border:0;font-size:16px"><button type="submit" disabled>加入会议</button></form>
+<section id="current" hidden aria-live="polite"></section>
+</div><aside><section id="pair" hidden><div class="row"><h2>手机配对</h2><button id="hideQr" aria-pressed="false">隐藏二维码</button></div><div class="code"><img alt="手机配对二维码"></div><p>连接同一 Wi-Fi，用 iPhone 相机扫码<br>二维码可控制本机，请勿分享</p></section>
+<section id="recent"><div class="row"><h2>任务历史</h2><button id="allTasks">查看全部 →</button></div><div id="entries"></div></section>
+</aside></div>
+<div id="board" hidden>
+<div class="row"><h1>运行看板</h1><small id="summary"></small></div>
+<div id="metrics"></div>
+<div class="panels">
+<section><h2>请求结果</h2><div id="dist"></div><div id="legend"></div></section>
+<section><h2>拦截原因</h2><div id="reasons"></div></section>
+</div>
+<details><summary>查看统计口径</summary>执行成功率 = 成功 ÷（成功 + 异常）。请求完成率 = 成功 ÷ 全部已结束请求，含拦截。成功平均耗时从收到指令算到结果验证完成。进行中的请求仅计入请求总数和结果分布。历史记录未区分原因的拦截归入「早期未分类」。</details>
+<section><div class="row"><h2>任务记录</h2><small id="counts"></small></div>
+<div id="filters"></div><div id="history"></div><button id="more" hidden>查看更多</button></section>
+</div>
+<footer>龙虾脑 1.7　·　仅统计最近 100 条任务</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), main=$('main')
+if(location.hash){sessionStorage.token=location.hash.slice(1);history.replaceState(null,'','/')}
+const headers={Authorization:'Bearer '+(sessionStorage.token||''),'Content-Type':'application/json'}
+let sending=false,busy=true,last='',seq=0
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function lock(){document.querySelectorAll('form button,.quick button').forEach(b=>b.disabled=sending||busy)}
+const duration=t=>t.ms==null?'执行中':(t.ms/1000).toFixed(1)+' 秒'
+const reasons={missingCode:"会议号缺失或无效",multiple:'多个任务',unsupported:'暂不支持',otherMeeting:'不支持的会议操作',unclear:'意图不清',unknown:'早期未分类'}
+function report(task){
+ const t={...task}
+ if(t.state==='失败'){
+  t.reason=t.error?.includes('已有会议进行中')?'会议已在进行':reasons[t.kind]
+  t.state=t.reason?'已拦截':'异常'
+ }
+ return t
+}
+const percent=(a,b)=>b?Number((a*100/b).toFixed(1))+'%':'—'
+let rows=[],filter='全部',limit=8
+const groups=[['成功','#209877'],['已拦截','#e6a44a'],['异常','#d65445'],['执行中','#6094da']]
+function historyList(){
+ const selected=rows.filter(t=>filter==='全部'||filter===t.state)
+ $('#history').innerHTML=selected.slice(0,limit).map(t=>{
+  const src=t.steps.some(x=>x.startsWith('DeepSeek ·'))?'DeepSeek':t.steps.some(x=>x.includes('本地规则'))?'本地规则':'早期记录'
+  return '<div class="line"><div><b>'+esc(t.text)+'</b><p>'+new Date(t.start).toLocaleString('zh-CN',{hour12:false})+(t.error?' · '+esc(t.error):'')+'</p></div><small>'+src+'</small><span class="'+t.state+'">'+t.state+'</span><small>'+duration(t)+'</small></div>'
+ }).join('')||'<p>暂无符合条件的记录</p>'
+ $('#more').hidden=selected.length<=limit
+}
+function board(tasks){
+ rows=tasks
+ const count=k=>tasks.filter(t=>t.state===k).length
+ const ok=tasks.filter(t=>t.state==='成功'), n=tasks.length,run=count('执行中'),end=n-run,executed=ok.length+count('异常')
+ const avg=ok.length?(ok.reduce((sum,x)=>sum+x.ms,0)/ok.length/1000).toFixed(2)+' 秒':'—'
+ $('#summary').textContent='最近 '+n+' 条请求 · '+run+' 条执行中'
+ const cards=[['执行成功率',percent(ok.length,executed),ok.length+' / '+executed+' 次执行'],['请求完成率',percent(ok.length,end),ok.length+' / '+end+' 条已结束'],['请求总数',n,count('已拦截')+' 条已拦截'],['成功平均耗时',avg,ok.length+' 条成功任务']]
+ $('#metrics').innerHTML=cards.map(([label,v,desc])=>'<section><small>'+label+'</small><b>'+v+'</b><small>'+desc+'</small></section>').join('')
+ $('#dist').innerHTML=n?groups.map(([k,c])=>'<i style="width:'+100*count(k)/n+'%;background:'+c+'"></i>').join(''):''
+ $('#legend').innerHTML=groups.map(([k,c])=>'<div class="legend"><i style="background:'+c+'"></i>'+k+'<b>'+count(k)+'</b><small>'+percent(count(k),n)+'</small></div>').join('')
+ const breakdown=new Map()
+ for(const t of rows)if(t.reason)breakdown.set(t.reason,1+(breakdown.get(t.reason)||0))
+ $('#reasons').innerHTML=[...breakdown].sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="legend">'+k+'<div class="track"><i style="width:'+100*v/count('已拦截')+'%"></i></div><b>'+v+'</b></div>').join('')||'<p>暂无拦截记录</p>'
+ $('#counts').textContent='电影 '+rows.filter(t=>t.kind==='movie').length+'　会议 '+rows.filter(t=>['meeting','join'].includes(t.kind)).length+'　其他 '+rows.filter(t=>!['movie','meeting','join'].includes(t.kind)).length
+ $('#filters').innerHTML=['全部',...groups.map(g=>g[0])].map(k=>'<button aria-pressed="'+(filter===k)+'" data-filter="'+k+'">'+k+' '+(k==='全部'?n:count(k))+'</button>').join('')
+ historyList()
+}
+$('#filters').onclick=e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;limit=8;board(rows)}}
+$('#more').onclick=()=>{limit+=8;historyList()}
+$('#view').onclick=()=>{
+ const show=$('#board').hidden
+ $('#board').hidden=!show;$('.grid').hidden=show
+ $('#view').textContent=show?'返回控制台':'运行看板'
+ window.scrollTo(0,0)
+}
+function maskQR(mask){
+ $('#pair').classList.toggle('masked',mask)
+ $('#hideQr').textContent=mask?'显示二维码':'隐藏二维码'
+ $('#hideQr').setAttribute('aria-pressed',String(mask))
+ sessionStorage.masked=mask?'1':'0'
+}
+maskQR(sessionStorage.masked==='1')
+$('#hideQr').onclick=()=>maskQR(sessionStorage.masked!=='1')
+$('#allTasks').onclick=()=>{
+ filter='全部';limit=8;board(rows);$('#view').click()
+ $('#filters').scrollIntoView({block:'center'})
+}
+function render({tasks,admin,pairing}){
+ for(const t of tasks)if(t.error?.startsWith('未能验证播放。请在 Mac 控制台'))t.error='未能验证播放。请在 Mac 的 B 站播放窗口完成登录或验证后重试。'
+ main.className=admin?'':'phone'
+ if(admin){$('#pair').hidden=false;if(pairing) $('img').src=pairing;else $('#pair').textContent='请连接 Wi-Fi 并重新启动'}
+ const records=tasks.map(report)
+ board(records)
+ $('#entries').innerHTML=records.slice(0,3).map(x=>'<div class="entry"><div><b>'+esc(x.text)+'</b><small>'+new Date(x.start).toLocaleTimeString('zh-CN',{hour12:false})+' · '+duration(x)+'</small></div><span class="'+x.state+'">'+x.state+'</span></div>').join('')||'<p>发送第一条指令后，记录会出现在这里。</p>'
+ const t=records[0]
+ $('#current').hidden=!t
+ if(!t)return
+ $('#current').innerHTML='<div class="row"><h2>最近任务</h2><span class="'+t.state+'">'+(t.ms==null?'执行中':t.state+' · '+duration(t))+'</span></div><p>'+esc(t.text)+'</p>'+t.steps.map((s,i)=>'<div class="step '+(i===t.steps.length-1&&!t.result?(t.reason?'blocked':t.error?'failed':'active'):'')+'">'+esc(s)+'</div>').join('')+(t.error?'<div class="result '+(t.reason?'warn':'bad')+'" >'+esc(t.error)+'</div>':t.result?'<div class="result"><b>'+esc(t.result.title)+'</b><p>'+esc(t.result.detail)+'</p>'+(t.result.id?'<button id="copy">复制会议号</button>':'')+'</div>':'')
+ if($('#copy'))$('#copy').onclick=()=>{let a=document.createElement('textarea');a.value=t.result.id;document.body.append(a);a.select();a.setSelectionRange(0,a.value.length);let copied=document.execCommand('copy');a.remove();$('#copy').textContent=copied?'已复制':'请长按会议号复制'}
+}
+const slider=$('#seek'),remote=$('#remote')
+let media=null,drag=false,pending=false
+function clock(sec){
+ const n=Math.floor(sec)
+ return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+}
+function drawPlayer(v){
+ if(pending)return
+ const changed=media?.session!==v?.session
+ if(changed){drag=false;$('#controlError').textContent=''}
+ media=v
+ remote.hidden=!v
+ if(!v)return
+ $('#film').textContent='《'+v.name+'》'
+ $('#mode').textContent=v.ended?'已播完':v.paused?'已暂停':'播放中'
+ $('#toggle').textContent=v.ended?'重播':v.paused?'继续':'暂停'
+ if(!drag){
+  slider.max=v.duration;slider.value=v.time
+  $('#elapsed').textContent=clock(v.time)
+ }
+ $('#total').textContent=clock(v.duration)
+ if(changed&&$('#board').hidden)remote.scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+async function control(op,time){
+ if(!media||pending)return
+ pending=true;seq++
+ const controls=remote.querySelectorAll('input,button')
+ controls.forEach(c=>c.disabled=true)
+ $('#controlError').textContent=''
+ try{
+  const r=await fetch('/player',{method:'POST',headers,body:JSON.stringify({op,time,session:media.session}),signal:AbortSignal.timeout(4000)})
+  if(!r.ok)throw Error()
+  const state=await r.json()
+  pending=false;drawPlayer(state)
+ }catch{$('#controlError').textContent='控制失败，请检查 Mac 播放窗口和网络。'}
+ finally{pending=false;controls.forEach(c=>c.disabled=false);refresh()}
+}
+slider.oninput=()=>{drag=true;$('#elapsed').textContent=clock(slider.valueAsNumber)}
+slider.onchange=()=>{drag=false;control('seek',slider.valueAsNumber)}
+slider.onpointercancel=slider.onblur=()=>{drag=false}
+$('#toggle').onclick=()=>control(media?.paused||media?.ended?'play':'pause')
+remote.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>control(b.dataset.op))
+async function refresh(){
+ const id=++seq
+ try{
+ const r=await fetch('/state',{headers,signal:AbortSignal.timeout(4000)})
+ if(!r.ok)throw Error('请重新扫码')
+ const data=await r.json()
+ if(id!==seq)return
+ $('#engine').textContent=data.enabled?'DeepSeek · 识别指令':'本地指令识别'
+ busy=data.busy;$('#online').textContent=busy?'● Mac 执行中':'● Mac 在线';$('#online').className='tag'
+ drawPlayer(data.player)
+ const key=JSON.stringify(data.tasks)
+ if(last!==key){render(data);last=key}
+ }catch(e){if(id!==seq)return;drawPlayer(null);busy=true;$('#online').textContent=e.message==='请重新扫码'?e.message:'Mac 离线，请检查网络';$('#online').className='tag bad'}
+ lock()
+}
+async function send(text){
+ if(sending||busy)return
+ if(!text.trim()){$('#notice').textContent='请先输入指令';return}
+ sending=true;lock();$('#notice').textContent=''
+ try{
+ const r=await fetch('/task',{method:'POST',headers,body:JSON.stringify({text}),signal:AbortSignal.timeout(6000)})
+ if(!r.ok)throw Error()
+ if(text.startsWith('加入腾讯会议 ')&&$('#joinForm input').value){$('#joinForm input').value='';$('#joinForm input').blur()}else{$('textarea').value='';$('textarea').blur()}
+ await refresh();if(!$('#current').hidden)$('#current').scrollIntoView({behavior:'smooth',block:'nearest'})
+ }catch{$('#notice').textContent='请检查连接和最近任务，确认未执行后再重试。'}
+ finally{sending=false;lock()}
+}
+$('#joinForm').onsubmit=e=>{e.preventDefault();const id=$('#joinForm input').value.trim();send('加入腾讯会议 '+id)}
+$('form').onsubmit=e=>{e.preventDefault();send($('textarea').value)}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>send(b.dataset.q))
+async function poll(){await refresh();setTimeout(poll,media?650:busy?850:2000)}poll()
+</script></html>

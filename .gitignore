@@ -1,0 +1,8 @@
+node_modules/
+.*
+!.gitignore
+meeting
+*.zip
+credential
+
+/预览/
